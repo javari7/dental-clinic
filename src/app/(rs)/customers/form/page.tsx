@@ -1,6 +1,5 @@
 import { getCustomer } from "@/lib/queries/getCustomer";
 import { BackButton } from "@/components/BackButton";
-import * as Sentry from "@sentry/nextjs"
 import CustomerForm from "@/app/(rs)/customers/form/CustomerForm";
 import { getKindeAccess } from "@/lib/authz";
 
@@ -47,7 +46,6 @@ export default async function CustomerFormPage({
 
     } catch (e) {
         if (e instanceof Error) {
-            Sentry.captureException(e)
             throw e
         }
     }
